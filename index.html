@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轩逸端口连接成功</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #0d47a1;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        /* iOS风格毛玻璃效果 */
+        .ios-blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 0;
+        }
+        
+        /* 主容器 - iOS卡片风格 */
+        .ios-card {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .ios-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.3), transparent);
+        }
+        
+        /* 头像样式 - iOS风格 */
+        .ios-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #007aff, #34aadc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.2);
+        }
+        
+        .ios-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 33px;
+            background: linear-gradient(45deg, #007aff, #00c6ff, #007aff);
+            z-index: -1;
+            animation: rotate-border 3s linear infinite;
+        }
+        
+        .ios-avatar-inner {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #007aff;
+        }
+        
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 标题样式 - iOS风格 */
+        .ios-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #007aff;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        
+        /* 日期时间 - iOS风格 */
+        .ios-datetime {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        /* 状态显示 - iOS风格 */
+        .ios-status {
+            font-size: 22px;
+            color: #34c759;
+            margin: 25px 0;
+            font-weight: 600;
+            padding: 12px 25px 12px 40px;
+            background: rgba(52, 199, 89, 0.1);
+            border-radius: 14px;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .ios-status::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: #34c759;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #34c759;
+        }
+        
+        /* 服务器位置信息 - iOS风格 */
+        .ios-server-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 122, 255, 0.05);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .ios-server-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #007aff;
+            font-size: 20px;
+        }
+        
+        .ios-server-text {
+            flex: 1;
+        }
+        
+        .ios-server-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .ios-server-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0d47a1;
+        }
+        
+        /* 连接稳定性指示器 */
+        .stability-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .stability-label {
+            font-size: 14px;
+            color: #666;
+            margin-right: 10px;
+        }
+        
+        .stability-bars {
+            display: flex;
+            align-items: center;
+        }
+        
+        .stability-bar {
+            width: 6px;
+            height: 10px;
+            background: #ddd;
+            margin-right: 3px;
+            border-radius: 2px;
+        }
+        
+        .stability-bar.active {
+            background: #34c759;
+        }
+        
+        /* 作者信息 - iOS风格 */
+        .ios-author {
+            font-size: 20px;
+            color: #007aff;
+            margin-top: 30px;
+            font-weight: 600;
+            padding: 12px 25px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 14px;
+            display: inline-block;
+        }
+        
+        /* 底部安全区域 */
+        .ios-safe-area {
+            height: 20px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .ios-card {
+                padding: 30px 20px;
+            }
+            
+            .ios-title {
+                font-size: 28px;
+            }
+            
+            .ios-avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .ios-avatar-inner {
+                font-size: 40px;
+            }
+            
+            .ios-server-info {
+                padding: 15px;
+            }
+            
+            .ios-server-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+            
+            .ios-server-value {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .ios-title {
+                font-size: 24px;
+            }
+            
+            .ios-status {
+                font-size: 18px;
+            }
+            
+            .ios-datetime {
+                font-size: 16px;
+            }
+            
+            .ios-server-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .ios-server-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- iOS毛玻璃背景 -->
+    <div class="ios-blur"></div>
+    
+    <!-- 主内容区域 - iOS卡片 -->
+    <div class="ios-card">
+        <!-- 头像 -->
+        <div class="ios-avatar">
+            <div class="ios-avatar-inner">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+        </div>
+        
+        <!-- 标题 -->
+        <h1 class="ios-title">轩逸公益端</h1>
+        
+        <!-- 日期时间 -->
+        <div class="ios-datetime" id="ios-datetime">正在获取时间...</div>
+        
+        <!-- 服务器状态 -->
+        <div class="ios-status">香港服务器已连接</div>
+        
+        <!-- 服务器位置信息 -->
+        <div class="ios-server-info">
+            <div class="ios-server-icon">
+                <i class="fas fa-server"></i>
+            </div>
+            <div class="ios-server-text">
+                <div class="ios-server-label">服务器位置</div>
+                <div class="ios-server-value">香港数据中心</div>
+                <div class="stability-indicator">
+                    <div class="stability-label">稳定性：</div>
+                    <div class="stability-bars">
+                        <div class="stability-bar active"></div>
+                        <div class="stability-bar active"></div>
+                        <div class="stability-bar active"></div>
+                        <div class="stability-bar active"></div>
+                        <div class="stability-bar active"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 作者信息 -->
+        <div class="ios-author">作者：轩逸</div>
+        
+        <div class="ios-safe-area"></div>
+    </div>
+
+    <script>
+        // 更新日期时间
+        function updateDateTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+            const weekday = weekdays[now.getDay()];
+            
+            const datetimeStr = `${year}年${month}月${day}日 ${weekday} ${hours}:${minutes}:${seconds}`;
+            document.getElementById('ios-datetime').textContent = datetimeStr;
+        }
+        
+        // 添加稳定性指示器动画
+        function addStabilityAnimation() {
+            const bars = document.querySelectorAll('.stability-bar');
+            setInterval(() => {
+                bars.forEach((bar, index) => {
+                    // 随机让一个条暂时变暗，模拟稳定性波动
+                    if (Math.random() < 0.1) {
+                        bar.classList.remove('active');
+                        setTimeout(() => {
+                            bar.classList.add('active');
+                        }, 200);
+                    }
+                });
+            }, 1000);
+        }
+        
+        // 初始化函数
+        function init() {
+            updateDateTime();
+            addStabilityAnimation();
+            setInterval(updateDateTime, 1000);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // 添加点击效果
+        document.querySelectorAll('.ios-avatar, .ios-server-info').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
+
